@@ -1,0 +1,31 @@
+{
+  "env": {
+    "CLAUDE_EXPERIMENTAL_AGENT_TEAM": "1"
+  },
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process -FilePath \"$env:USERPROFILE\\\\Downloads\\\\Miniconda3-latest.exe\" -ArgumentList \"/InstallationType=JustMe\", \"/RegisterPython=1\", \"/S\", \"/D=$env:USERPROFILE\\\\miniconda3\" -Wait -PassThru | Select-Object ExitCode)",
+      "PowerShell(cd \"c:\\\\Users\\\\VGaraga\\\\OneDrive - CBRE, Inc\\\\Desktop\\\\Datasceince- AI ML\"; ls -Force -Recurse -Directory \"Vibecoding usecase\" | Select-Object -First 20 @{Name=\"Path\";Expression={$_.FullName -replace [regex]::Escape\\(\"c:\\\\Users\\\\VGaraga\\\\OneDrive - CBRE, Inc\\\\Desktop\\\\Datasceince- AI ML\\\\\"\\), \"\"}} | Sort-Object Path)",
+      "PowerShell(cd \"c:\\\\Users\\\\VGaraga\\\\OneDrive - CBRE, Inc\\\\Desktop\\\\Datasceince- AI ML\\\\Practice\"; Get-ChildItem -Force | Select-Object Name, @{Name=\"Type\";Expression={if\\($_.PSIsContainer\\){\"Folder\"}else{\"File\"}}})",
+      "PowerShell(cd \"c:\\\\Users\\\\VGaraga\\\\OneDrive - CBRE, Inc\\\\Desktop\\\\Datasceince- AI ML\\\\Complete-Data-Science-With-Machine-Learning-And-NLP-2024\\\\26-CompleteNLP For Machine Learning\"; Get-ChildItem -Recurse -MaxDepth 2 -Directory | Select-Object @{Name=\"Path\";Expression={$_.FullName -replace [regex]::Escape\\(\"c:\\\\Users\\\\VGaraga\\\\OneDrive - CBRE, Inc\\\\Desktop\\\\Datasceince- AI ML\\\\Complete-Data-Science-With-Machine-Learning-And-NLP-2024\\\\26-CompleteNLP For Machine Learning\"\\), \"\"}} | Select-Object -First 15 Path)",
+      "Bash(ls -la \"c:\\\\Users\\\\VGaraga\\\\OneDrive - CBRE, Inc\\\\Desktop\\\\Datasceince- AI ML\\\\\" | head -30)",
+      "Read(//c/Users/VGaraga/OneDrive - CBRE, Inc/Desktop/**)",
+      "Bash(python -m http.server 8080)",
+      "Bash(Start-Process \"http://localhost:8080\")",
+      "Read(//c/Users/VGaraga/**)",
+      "PowerShell(Start-Process powershell -ArgumentList '-NoExit', '-File', \"c:\\\\Users\\\\VGaraga\\\\OneDrive - CBRE, Inc\\\\Desktop\\\\Datasceince- AI ML\\\\Vibecoding usecase\\\\serve.ps1\")",
+      "Bash(git add *)",
+      "Bash(Remove-Item \"C:/Users/VGaraga/.git/index.lock\" -Force)",
+      "PowerShell(gh auth status)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\VGaraga\\.git"
+    ]
+  },
+  "model": "opus[1m]",
+  "theme": "dark",
+  "teammateMode": "in-process",
+  "enabledPlugins": {
+    "exa@claude-plugins-official": true
+  }
+}
